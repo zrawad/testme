@@ -13,6 +13,7 @@ et explication.
 - Score, corrections et explications à la fin.
 - Historique des scores enregistré dans PostgreSQL.
 - Import de questions depuis un fichier JSON validé.
+- Matières disponibles : Active Directory, Ansible, Networking, Sauvegarde, Supervision.
 
 ## Architecture
 | Brique | Technologie | Rôle |
@@ -27,11 +28,11 @@ et explication.
 2. Créer la base `testme` et l'utilisateur dans PostgreSQL.
 3. Copier `.env.example` en `.env` et mettre le mot de passe.
 4. Créer les tables : `python init_db.py`.
-5. Importer des questions : `python importer.py data/test.json`.
+5. Importer des questions : `python importer.py data/exemple.json`.
 6. Lancer l'application : `python app.py`, puis ouvrir http://127.0.0.1:5000.
 
 ## Format du JSON
-Voir `data/test.json`. Chaque question a : `enonce`, `choix` (4 textes),
+Voir `data/exemple.json`. Chaque question a : `enonce`, `choix` (4 textes),
 `bonne_reponse` (entier de 0 à 3), `explication`.
 
 ## Génération des questions
