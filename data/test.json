@@ -1,0 +1,17 @@
+{
+  "matiere": "Active Directory",
+  "questions": [
+    {
+      "enonce": "Quel service résout les noms dans un domaine Active Directory ?",
+      "choix": ["DNS", "DHCP", "SMTP", "FTP"],
+      "bonne_reponse": 0,
+      "explication": "Le DNS permet de trouver les contrôleurs de domaine."
+    },
+    {
+      "enonce": "Quel outil gère les stratégies de groupe sous Windows Server ?",
+      "choix": ["Zabbix", "GPMC", "Ansible", "Squid"],
+      "bonne_reponse": 1,
+      "explication": "La console GPMC permet de créer et lier les GPO."
+    }
+  ]
+}

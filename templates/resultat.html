@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h2>Résultat : {{ score }} / {{ total }}</h2>
+<p>Matière : {{ matiere }}</p>
+{% for d in details %}
+  <div class="carte {{ 'juste' if d.juste else 'faux' }}">
+    <p><strong>{{ loop.index }}. {{ d.enonce }}</strong></p>
+    <p>Bonne réponse : {{ d.choix[d.bonne] }}</p>
+    {% if d.choisie is none %}
+      <p>Tu n'as pas répondu.</p>
+    {% elif not d.juste %}
+      <p>Ta réponse : {{ d.choix[d.choisie] }}</p>
+    {% endif %}
+    <p><em>{{ d.explication }}</em></p>
+  </div>
+{% endfor %}
+<a class="bouton" href="/">Retour à l'accueil</a>
+{% endblock %}

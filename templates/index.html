@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h2>Choisis une matière</h2>
+{% for nom, nb in matieres %}
+  <div class="carte">
+    <strong>{{ nom }}</strong> ({{ nb }} questions)
+    <a class="bouton" href="/quiz/{{ nom }}">Commencer</a>
+  </div>
+{% else %}
+  <p>Aucune question. Importe un fichier JSON avec importer.py.</p>
+{% endfor %}
+{% endblock %}

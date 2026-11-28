@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h2>{{ matiere }}</h2>
+<form method="post" action="/resultat">
+  <input type="hidden" name="matiere" value="{{ matiere }}">
+  {% for qid, enonce, choix in questions %}
+    <div class="carte">
+      <input type="hidden" name="ids" value="{{ qid }}">
+      <p><strong>{{ loop.index }}. {{ enonce }}</strong></p>
+      {% for texte in choix %}
+        <label>
+          <input type="radio" name="q{{ qid }}" value="{{ loop.index0 }}"> {{ texte }}
+        </label><br>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  <button type="submit">Valider</button>
+</form>
+{% endblock %}
