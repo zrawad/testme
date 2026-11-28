@@ -1,0 +1,148 @@
+{
+  "matiere": "Networking",
+  "questions": [
+    {
+      "enonce": "Dans quel ordre se déroule le processus DHCP DORA ?",
+      "choix": [
+        "Discover, Request, Offer, Acknowledge",
+        "Offer, Discover, Acknowledge, Request",
+        "Request, Discover, Offer, Acknowledge",
+        "Discover, Offer, Request, Acknowledge"
+      ],
+      "bonne_reponse": 3,
+      "explication": "Le client diffuse Discover, le serveur propose une IP (Offer), le client la demande (Request) et le serveur confirme (Acknowledge)."
+    },
+    {
+      "enonce": "Quels ports UDP utilise DHCP ?",
+      "choix": [
+        "67 pour le serveur et 68 pour le client",
+        "161 et 162",
+        "80 et 443",
+        "53 pour le serveur et 67 pour le client"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Le serveur écoute sur UDP 67 et le client sur UDP 68."
+    },
+    {
+      "enonce": "Combien d'hôtes utilisables contient un sous-réseau /26 ?",
+      "choix": [
+        "64",
+        "62",
+        "126",
+        "30"
+      ],
+      "bonne_reponse": 1,
+      "explication": "2^(32-26) = 64 adresses, moins l'adresse réseau et l'adresse de diffusion, soit 62 hôtes."
+    },
+    {
+      "enonce": "Comment fonctionne la méthode router-on-a-stick pour le routage inter-VLAN ?",
+      "choix": [
+        "Un lien trunk vers le routeur, avec une sous-interface par VLAN en encapsulation dot1Q",
+        "Un seul VLAN natif sans étiquette",
+        "Un câble physique par VLAN vers le routeur",
+        "Un serveur DHCP par VLAN uniquement"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Exemple : interface Gi0/0.10 avec encapsulation dot1Q 10 et l'IP de la passerelle du VLAN 10."
+    },
+    {
+      "enonce": "Quel protocole permet de transporter plusieurs VLAN sur un lien trunk ?",
+      "choix": [
+        "802.11",
+        "802.1Q",
+        "802.3",
+        "802.1X"
+      ],
+      "bonne_reponse": 1,
+      "explication": "802.1Q ajoute une étiquette (tag) VLAN à chaque trame."
+    },
+    {
+      "enonce": "Dans la ligne « O 10.0.0.0/8 [110/2] via 192.168.1.2 », que représente 110 ?",
+      "choix": [
+        "Le nombre de sauts",
+        "La métrique de la route",
+        "Le numéro de VLAN",
+        "La distance administrative d'OSPF"
+      ],
+      "bonne_reponse": 3,
+      "explication": "Dans [110/2], 110 est la distance administrative et 2 la métrique. Plus la distance est basse, plus la source est fiable."
+    },
+    {
+      "enonce": "Un routeur possède 172.16.0.0/16 et 0.0.0.0/0. Quelle route choisit-il pour 172.16.5.1 ?",
+      "choix": [
+        "0.0.0.0/0, car c'est la route par défaut",
+        "Il choisit au hasard",
+        "172.16.0.0/16, car son préfixe est le plus long",
+        "Aucune, le paquet est rejeté"
+      ],
+      "bonne_reponse": 2,
+      "explication": "Le routeur applique le longest prefix match. La route par défaut n'est utilisée que s'il n'y a aucune correspondance plus précise."
+    },
+    {
+      "enonce": "Qu'indique une adresse 169.254.x.x sur un client configuré en DHCP ?",
+      "choix": [
+        "Que le client est dans le VLAN 169",
+        "Que le client est en IP statique",
+        "Que le bail DHCP a été renouvelé",
+        "Une adresse APIPA : aucun serveur DHCP n'a répondu"
+      ],
+      "bonne_reponse": 3,
+      "explication": "Windows s'attribue une adresse APIPA (169.254.0.0/16) après plusieurs tentatives infructueuses. Elle n'est pas routable."
+    },
+    {
+      "enonce": "À quoi sert un agent relais DHCP (DHCP relay) ?",
+      "choix": [
+        "À transmettre les requêtes DHCP broadcast vers un serveur situé sur un autre sous-réseau",
+        "À chiffrer les baux DHCP",
+        "À attribuer des adresses MAC",
+        "À remplacer le serveur DNS"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Les routeurs ne transmettent pas les broadcasts. Le relais convertit la requête en unicast et ajoute le champ GIADDR."
+    },
+    {
+      "enonce": "Quelle est la différence entre une exclusion et une réservation DHCP ?",
+      "choix": [
+        "Les deux sont identiques",
+        "L'exclusion associe une IP à une MAC, la réservation retire une plage",
+        "L'exclusion retire une plage de la distribution, la réservation associe une IP à une adresse MAC",
+        "L'exclusion est réservée aux imprimantes uniquement"
+      ],
+      "bonne_reponse": 2,
+      "explication": "Exclusion : plage pour les IP statiques (serveurs, routeur). Réservation : l'appareil reçoit toujours la même IP via DHCP."
+    },
+    {
+      "enonce": "À quelle couche du modèle OSI fonctionne le protocole IP et le routage ?",
+      "choix": [
+        "Couche 2 (liaison de données)",
+        "Couche 3 (réseau)",
+        "Couche 4 (transport)",
+        "Couche 7 (application)"
+      ],
+      "bonne_reponse": 1,
+      "explication": "IP et les routeurs travaillent en couche 3. Les switchs classiques travaillent en couche 2 et TCP/UDP en couche 4."
+    },
+    {
+      "enonce": "À quelle couche OSI appartiennent TCP et UDP ?",
+      "choix": [
+        "Couche 4 (transport)",
+        "Couche 3 (réseau)",
+        "Couche 1 (physique)",
+        "Couche 5 (session)"
+      ],
+      "bonne_reponse": 0,
+      "explication": "TCP et UDP assurent le transport entre les applications, avec des ports."
+    },
+    {
+      "enonce": "Quel est le rôle principal du NAT sur un routeur ou un pare-feu en bordure de réseau ?",
+      "choix": [
+        "Attribuer automatiquement les adresses IP aux clients",
+        "Segmenter le réseau en VLAN",
+        "Traduire les adresses IP privées en adresses publiques pour accéder à Internet",
+        "Chiffrer les échanges entre deux sites"
+      ],
+      "bonne_reponse": 2,
+      "explication": "Le NAT remplace l'adresse source privée par une adresse publique. Vérifie le détail (NAT statique, dynamique, PAT) dans ton cours Configuring NAT."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "matiere": "Active Directory",
+  "questions": [
+    {
+      "enonce": "Quel fichier contient la base de données de l'annuaire Active Directory sur un contrôleur de domaine ?",
+      "choix": [
+        "SYSVOL",
+        "krb5.conf",
+        "SAM",
+        "NTDS.dit"
+      ],
+      "bonne_reponse": 3,
+      "explication": "Chaque contrôleur de domaine possède une copie de l'annuaire dans le fichier NTDS.dit. Les DC se répliquent entre eux."
+    },
+    {
+      "enonce": "Lequel de ces éléments n'est pas l'un des 5 rôles FSMO ?",
+      "choix": [
+        "RID Master",
+        "Global Catalog Master",
+        "PDC Emulator",
+        "Schema Master"
+      ],
+      "bonne_reponse": 1,
+      "explication": "Les 5 rôles FSMO sont Schema Master, Domain Naming Master, PDC Emulator, RID Master et Infrastructure Master. Le catalogue global est un autre service."
+    },
+    {
+      "enonce": "Quel protocole est le principal protocole d'authentification d'Active Directory, et sur quel port ?",
+      "choix": [
+        "Kerberos, port 88",
+        "LDAP, port 53",
+        "DNS, port 67",
+        "DHCP, port 88"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Kerberos (port 88) est le protocole principal. NTLM sert de solution de secours."
+    },
+    {
+      "enonce": "Quelle est la plus petite unité à laquelle un administrateur peut appliquer une stratégie de groupe (GPO) ?",
+      "choix": [
+        "Le site",
+        "Le domaine",
+        "La forêt",
+        "L'unité d'organisation (OU)"
+      ],
+      "bonne_reponse": 3,
+      "explication": "Une OU est un conteneur dans un domaine qui peut contenir des utilisateurs, des groupes et des ordinateurs. C'est la plus petite unité de délégation et de GPO."
+    },
+    {
+      "enonce": "Que contient le catalogue global ?",
+      "choix": [
+        "Les mots de passe en clair",
+        "Une copie partielle de tous les objets de la forêt",
+        "Uniquement les objets d'une OU",
+        "Uniquement les GPO du domaine"
+      ],
+      "bonne_reponse": 1,
+      "explication": "Le catalogue global est un contrôleur de domaine avec un réplica partiel de tous les attributs de tous les domaines de la forêt. Il sert aux recherches inter-domaines."
+    },
+    {
+      "enonce": "Dans le domaine it-connect.local, quel est le DN de l'utilisateur Florian situé dans l'OU informatique ?",
+      "choix": [
+        "cn=Florian,dc=informatique,ou=it-connect,ou=local",
+        "ou=Florian,cn=informatique,dc=it-connect,dc=local",
+        "cn=Florian,ou=informatique,dc=it-connect,dc=local",
+        "dc=Florian,ou=informatique,cn=it-connect,cn=local"
+      ],
+      "bonne_reponse": 2,
+      "explication": "Le Distinguished Name se lit de l'objet vers la racine : cn pour l'objet, ou pour l'OU, puis un dc par partie du domaine."
+    },
+    {
+      "enonce": "Quel service doit être activé sur Debian pour faire tourner Samba en contrôleur de domaine AD ?",
+      "choix": [
+        "winbind seul",
+        "samba-ad-dc",
+        "nmbd seul",
+        "smbd seul"
+      ],
+      "bonne_reponse": 1,
+      "explication": "Les services classiques (samba, smbd, nmbd, winbind) sont désactivés et masqués. On active uniquement samba-ad-dc."
+    },
+    {
+      "enonce": "Comment doit être écrit le default_realm dans /etc/krb5.conf pour Samba AD ?",
+      "choix": [
+        "Il ne doit pas être renseigné",
+        "Avec l'adresse IP du DC",
+        "En majuscules, par exemple EXAMPLE.LAN",
+        "En minuscules, par exemple example.lan"
+      ],
+      "bonne_reponse": 2,
+      "explication": "Le realm Kerberos est en majuscules. Les noms DNS restent en minuscules dans les exemples."
+    },
+    {
+      "enonce": "Quel type d'enregistrement DNS permet de vérifier que les clients peuvent localiser l'annuaire LDAP (par exemple _ldap._tcp) ?",
+      "choix": [
+        "SRV",
+        "MX",
+        "CNAME",
+        "PTR"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Les enregistrements SRV publient les services de l'AD (LDAP, Kerberos). Une jonction au domaine échoue s'ils ne sont pas résolus."
+    },
+    {
+      "enonce": "Dans un groupe de travail, où sont stockés les comptes utilisateurs ?",
+      "choix": [
+        "Dans le catalogue global",
+        "Dans SYSVOL",
+        "Dans NTDS.dit sur un serveur central",
+        "Dans la base SAM propre à chaque machine"
+      ],
+      "bonne_reponse": 3,
+      "explication": "Chaque machine a sa propre base SAM, non partagée. Le modèle domaine centralise les comptes sur les contrôleurs de domaine."
+    }
+  ]
+}

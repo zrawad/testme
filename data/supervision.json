@@ -1,0 +1,115 @@
+{
+  "matiere": "Supervision",
+  "questions": [
+    {
+      "enonce": "Dans l'atelier de supervision, quelle condition déclenche l'alerte CPU ?",
+      "choix": [
+        "Utilisation supérieure à 50 % pendant 1 minute",
+        "Utilisation supérieure à 100 % à un instant précis",
+        "Utilisation inférieure à 10 % pendant 1 heure",
+        "Utilisation supérieure à 85 % pendant 5 minutes"
+      ],
+      "bonne_reponse": 3,
+      "explication": "Le seuil de 85 % sur 5 minutes permet de détecter une saturation durable et pas un pic bref."
+    },
+    {
+      "enonce": "Que signifie le déclencheur Zabbix min(/SRV-WEB01/web.test.fail[...],#3)>0 ?",
+      "choix": [
+        "Un seul des trois derniers résultats est en échec",
+        "Le scénario HTTP n'a jamais été exécuté",
+        "Les trois derniers résultats du scénario HTTP sont tous en échec",
+        "Le dernier résultat est en échec"
+      ],
+      "bonne_reponse": 2,
+      "explication": "La fonction min sur les 3 derniers résultats exige que tous soient supérieurs à zéro. Un résultat réussi empêche le déclenchement et limite les faux positifs."
+    },
+    {
+      "enonce": "Selon les règles de l'atelier, quand une VM est-elle classée « zombie » ?",
+      "choix": [
+        "CPU moyen inférieur ou égal à 1 % et aucune connexion utilisateur sur la période",
+        "RAM P95 supérieure ou égale à 85 %",
+        "Disque occupé supérieur ou égal à 85 %",
+        "CPU P95 supérieur ou égal à 80 %"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Une VM zombie consomme des ressources allouées sans aucun usage. Les trois autres critères décrivent une VM sous-dimensionnée."
+    },
+    {
+      "enonce": "Quelle est la consommation annuelle estimée par vCPU dans le modèle de l'atelier (12,5 W, 8 760 h par an) ?",
+      "choix": [
+        "Environ 876 kWh",
+        "Environ 109,5 kWh",
+        "Environ 8 760 kWh",
+        "Environ 12,5 kWh"
+      ],
+      "bonne_reponse": 1,
+      "explication": "12,5 W × 8 760 h / 1 000 = 109,5 kWh par vCPU et par an, que la VM soit utilisée ou non."
+    },
+    {
+      "enonce": "Comment est calculée la criticité d'un indicateur dans l'atelier ?",
+      "choix": [
+        "Impact × Probabilité",
+        "Probabilité − Impact",
+        "Impact + Probabilité",
+        "Impact ÷ Probabilité"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Impact et probabilité vont de 1 à 3. Par exemple, un disque supérieur à 90 % : 3 × 3 = 9, donc critique."
+    },
+    {
+      "enonce": "Que représente la valeur P95 d'une mesure ?",
+      "choix": [
+        "La moyenne des 95 dernières mesures",
+        "La valeur maximale mesurée",
+        "Le niveau sous lequel se situent 95 % des mesures",
+        "Le pourcentage de disponibilité du service"
+      ],
+      "bonne_reponse": 2,
+      "explication": "Le P95 limite l'effet des pics ponctuels tout en tenant compte des périodes de forte charge. Il complète la moyenne."
+    },
+    {
+      "enonce": "Quels critères classent une VM comme surdimensionnée dans l'atelier ?",
+      "choix": [
+        "Aucune connexion utilisateur pendant 30 jours",
+        "CPU P95 supérieur ou égal à 80 %",
+        "Disque occupé supérieur ou égal à 85 %",
+        "CPU P95 inférieur ou égal à 20 % et RAM P95 inférieure ou égale à 40 % sur 30 jours"
+      ],
+      "bonne_reponse": 3,
+      "explication": "SRV-DC01 (CPU P95 8 %, RAM 21,9 %) et SRV-INTRA01 sont surdimensionnés selon ces règles."
+    },
+    {
+      "enonce": "Pourquoi ajouter un scénario HTTP en plus de l'agent Zabbix sur SRV-WEB01 ?",
+      "choix": [
+        "Pour vérifier la disponibilité réelle du service web et son temps de réponse",
+        "Pour remplacer l'agent Zabbix",
+        "Pour sauvegarder le site intranet",
+        "Pour mesurer la température du serveur"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Le scénario HTTP est un contrôle applicatif exécuté depuis le serveur de supervision. Il complète la supervision système sans dépendre de l'agent."
+    },
+    {
+      "enonce": "Pourquoi un pic CPU de 2 minutes à 97 % n'a-t-il créé aucun problème dans Zabbix ?",
+      "choix": [
+        "Zabbix était arrêté pendant le test",
+        "Le seuil était fixé à 99 %",
+        "Le CPU n'a jamais dépassé 85 %",
+        "La règle de confirmation sur 5 minutes a filtré ce dépassement bref"
+      ],
+      "bonne_reponse": 3,
+      "explication": "Le déclencheur exige plus de 85 % de façon durable sur 5 minutes. Un pic court est donc ignoré, ce qui évite les faux positifs."
+    },
+    {
+      "enonce": "Quel port et quel protocole utilise SNMP pour interroger un équipement supervisé (Observium) ?",
+      "choix": [
+        "TCP 22",
+        "TCP 3128",
+        "UDP 161",
+        "UDP 67"
+      ],
+      "bonne_reponse": 2,
+      "explication": "Le superviseur interroge l'agent SNMP de l'équipement sur le port UDP 161. Il faut l'autoriser dans les pare-feu et ACL."
+    }
+  ]
+}

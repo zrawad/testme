@@ -1,0 +1,115 @@
+{
+  "matiere": "Sauvegarde",
+  "questions": [
+    {
+      "enonce": "Quelle est la différence principale entre Clonezilla et une sauvegarde classique de fichiers ?",
+      "choix": [
+        "Clonezilla ne produit jamais d'image",
+        "Clonezilla capture le disque entier, y compris la table de partitions et le secteur d'amorçage",
+        "Clonezilla ne copie que les documents",
+        "Clonezilla ne fonctionne que sur Windows"
+      ],
+      "bonne_reponse": 1,
+      "explication": "Clonezilla est un outil d'imagerie disque : MBR/GPT, partitions et contenu sont sauvegardés."
+    },
+    {
+      "enonce": "Quel est le rôle de Partclone dans Clonezilla ?",
+      "choix": [
+        "Cloner les partitions en ignorant l'espace libre",
+        "Compresser les e-mails",
+        "Chiffrer le disque avec BitLocker",
+        "Planifier les sauvegardes"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Partclone copie seulement les blocs utilisés, ce qui accélère l'opération."
+    },
+    {
+      "enonce": "Quels sont les deux modes principaux de Clonezilla ?",
+      "choix": [
+        "beginner et expert uniquement",
+        "local_dev et ssh uniquement",
+        "savedisk et saveparts uniquement",
+        "device-image et device-device"
+      ],
+      "bonne_reponse": 3,
+      "explication": "device-image crée une image dans un stockage. device-device clone directement un disque vers un autre."
+    },
+    {
+      "enonce": "Quelle option de compression est recommandée dans le guide pour les configurations modernes ?",
+      "choix": [
+        "-sfsck",
+        "-z0 (aucune compression)",
+        "-z9p (zstd parallèle)",
+        "-z1 (gzip monothread)"
+      ],
+      "bonne_reponse": 2,
+      "explication": "-z9p offre un bon ratio (environ 6:1) et une bonne vitesse sur CPU multicœur."
+    },
+    {
+      "enonce": "Quelle différence y a-t-il entre savedisk et saveparts ?",
+      "choix": [
+        "Il n'y a aucune différence",
+        "savedisk sauvegarde le disque entier, saveparts seulement des partitions choisies",
+        "savedisk restaure, saveparts sauvegarde",
+        "savedisk chiffre, saveparts compresse"
+      ],
+      "bonne_reponse": 1,
+      "explication": "Pour capturer un système complet, on utilise savedisk."
+    },
+    {
+      "enonce": "Pourquoi faut-il démarrer sur Clonezilla Live pour imager le disque système d'une machine ?",
+      "choix": [
+        "Parce que Clonezilla ne peut pas imager un disque monté et en cours d'utilisation",
+        "Parce que Clonezilla ne fonctionne qu'en réseau",
+        "Parce que le disque est chiffré par défaut",
+        "Parce que la clé USB remplace le disque source"
+      ],
+      "bonne_reponse": 0,
+      "explication": "L'erreur « Device is mounted » se règle en démarrant depuis la clé ou l'ISO Live."
+    },
+    {
+      "enonce": "Quels éléments faut-il sauvegarder pour pouvoir restaurer Observium ?",
+      "choix": [
+        "Uniquement le dossier logs",
+        "Uniquement le dossier html",
+        "Uniquement la configuration Apache",
+        "La base de données (dump SQL), le dossier rrd et config.php"
+      ],
+      "bonne_reponse": 3,
+      "explication": "La base contient la configuration, les RRD contiennent l'historique des métriques, config.php contient les paramètres."
+    },
+    {
+      "enonce": "Que dit la règle de sauvegarde 3-2-1 ?",
+      "choix": [
+        "3 disques en RAID, 2 sauvegardes, 1 test",
+        "3 sauvegardes par jour sur 2 serveurs, conservées 1 an",
+        "3 copies des données, sur 2 supports différents, dont 1 hors site",
+        "3 mots de passe, 2 clés, 1 coffre"
+      ],
+      "bonne_reponse": 2,
+      "explication": "La règle vise à survivre à une panne de support ou à un sinistre local."
+    },
+    {
+      "enonce": "Quelle commande Proxmox crée un instantané (snapshot) du conteneur 100 nommé glpi-v1 ?",
+      "choix": [
+        "pct migrate 100 glpi-v1",
+        "pct create 100 glpi-v1",
+        "pveam download 100 glpi-v1",
+        "pct snapshot 100 glpi-v1"
+      ],
+      "bonne_reponse": 3,
+      "explication": "pct est l'outil de gestion des conteneurs LXC de Proxmox. Un snapshot permet un retour arrière rapide."
+    },
+    {
+      "enonce": "Quelle bonne pratique est recommandée pour valider une image Clonezilla ?",
+      "choix": [
+        "Désactiver la vérification pour gagner du temps",
+        "Activer la vérification de l'image et tester régulièrement une restauration",
+        "Stocker l'image uniquement sur le disque source",
+        "Ne jamais restaurer pour éviter les risques"
+      ],
+      "bonne_reponse": 1,
+      "explication": "Une sauvegarde non testée n'est pas fiable. Le guide recommande de vérifier l'image et de restaurer périodiquement."
+    }
+  ]
+}

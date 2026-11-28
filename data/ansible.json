@@ -1,0 +1,115 @@
+{
+  "matiere": "Ansible",
+  "questions": [
+    {
+      "enonce": "Où s'exécute un playbook Ansible et comment atteint-il les machines gérées ?",
+      "choix": [
+        "Depuis le nœud de contrôle, via SSH",
+        "Depuis le navigateur, via HTTP uniquement",
+        "Depuis chaque machine gérée, via un agent",
+        "Depuis un serveur DHCP, via UDP"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Ansible est piloté depuis un contrôleur. Les changements distants passent par SSH pour Linux."
+    },
+    {
+      "enonce": "Que fait le module ansible.builtin.hostname ?",
+      "choix": [
+        "Redémarre la machine",
+        "Change le nom d'hôte et met à jour /etc/hosts automatiquement",
+        "Change uniquement le nom DNS public",
+        "Change le nom d'hôte du système, mais ne modifie pas /etc/hosts"
+      ],
+      "bonne_reponse": 3,
+      "explication": "Il faut une tâche supplémentaire (lineinfile) pour mettre à jour la ligne 127.0.1.1 de /etc/hosts."
+    },
+    {
+      "enonce": "À quoi sert la tâche wait_for_connection après un reboot ?",
+      "choix": [
+        "À attendre que SSH soit de nouveau joignable avant de continuer",
+        "À éteindre la machine",
+        "À changer le mot de passe root",
+        "À créer une clé SSH"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Après un redémarrage, la connexion SSH tombe brièvement. wait_for_connection fait reprendre le playbook quand la machine répond."
+    },
+    {
+      "enonce": "Que signifie become: true dans un playbook ?",
+      "choix": [
+        "Les tâches s'exécutent en parallèle",
+        "Le playbook devient un rôle",
+        "Les variables sont chiffrées",
+        "Les tâches s'exécutent avec élévation de privilèges (sudo)"
+      ],
+      "bonne_reponse": 3,
+      "explication": "Changer le hostname ou /etc/hosts demande des droits root, donc become: true est nécessaire."
+    },
+    {
+      "enonce": "Quel est le rôle du fichier inventory.ini ?",
+      "choix": [
+        "Stocker les mots de passe en clair par défaut",
+        "Lister les hôtes gérés et leurs paramètres de connexion",
+        "Installer Ansible",
+        "Contenir les tâches du playbook"
+      ],
+      "bonne_reponse": 1,
+      "explication": "L'inventaire déclare les groupes et les hôtes (ansible_host, ansible_user, ansible_connection=ssh)."
+    },
+    {
+      "enonce": "Quelle commande lance un playbook avec un inventaire donné ?",
+      "choix": [
+        "apt install playbook.yml",
+        "ansible -i playbook.yml inventory.ini",
+        "ansible-inventory run playbook.yml",
+        "ansible-playbook -i inventory.ini playbook.yml"
+      ],
+      "bonne_reponse": 3,
+      "explication": "ansible-playbook exécute le fichier YAML. L'option -i indique l'inventaire."
+    },
+    {
+      "enonce": "Quand le fichier group_vars/windows.yml est-il chargé automatiquement ?",
+      "choix": [
+        "Pour tous les hôtes, sans condition",
+        "Pour les hôtes appartenant au groupe « windows » de l'inventaire",
+        "Seulement avec --extra-vars",
+        "Seulement dans Semaphore UI"
+      ],
+      "bonne_reponse": 1,
+      "explication": "Le nom du fichier doit correspondre au nom du groupe de l'inventaire, sans l'extension .yml."
+    },
+    {
+      "enonce": "Qu'est-ce que Semaphore UI ?",
+      "choix": [
+        "Un outil de sauvegarde disque",
+        "Un serveur DHCP",
+        "Un hyperviseur",
+        "Une interface web et une API pour gérer Ansible et d'autres outils"
+      ],
+      "bonne_reponse": 3,
+      "explication": "Semaphore centralise projets, inventaires, identifiants et modèles de tâches (task templates)."
+    },
+    {
+      "enonce": "Sur quel port TCP Semaphore UI écoute-t-il par défaut ?",
+      "choix": [
+        "80",
+        "3000",
+        "8006",
+        "3128"
+      ],
+      "bonne_reponse": 1,
+      "explication": "On y accède par http://IP:3000/. Un reverse proxy HTTPS est recommandé en production."
+    },
+    {
+      "enonce": "Quelles bases de données le guide cite-t-il comme prises en charge par Semaphore UI ?",
+      "choix": [
+        "MySQL/MariaDB et PostgreSQL",
+        "Uniquement Oracle",
+        "Uniquement SQLite",
+        "Uniquement Active Directory"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Le guide installe MariaDB, mais PostgreSQL est aussi pris en charge. Le fichier config.json contient les secrets et ne doit pas être partagé."
+    }
+  ]
+}
