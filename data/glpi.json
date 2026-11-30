@@ -1,0 +1,137 @@
+{
+  "matiere": "GLPI",
+  "questions": [
+    {
+      "enonce": "Quelle est la différence principale entre un conteneur LXC et une VM KVM ?",
+      "choix": [
+        "Il n'y a aucune différence de fonctionnement",
+        "Le conteneur LXC partage le noyau de l'hôte, alors que la VM émule un matériel complet",
+        "Le conteneur LXC peut faire tourner Windows, pas la VM",
+        "Le conteneur LXC émule un matériel complet, alors que la VM partage le noyau"
+      ],
+      "bonne_reponse": 1,
+      "explication": "LXC est une virtualisation légère au niveau du système : plus rapide et moins gourmande, mais limitée à Linux et avec une isolation moindre qu'une VM."
+    },
+    {
+      "enonce": "Quelle commande Proxmox permet de créer un conteneur LXC en ligne de commande ?",
+      "choix": [
+        "pveam create",
+        "lxc-new",
+        "pct create",
+        "qm create"
+      ],
+      "bonne_reponse": 2,
+      "explication": "pct est l'outil de gestion des conteneurs LXC sous Proxmox. qm gère les VM KVM et pveam les templates."
+    },
+    {
+      "enonce": "Quelle pile logicielle GLPI nécessite-t-il sur le serveur ?",
+      "choix": [
+        "Apache, PHP et MySQL/MariaDB",
+        "Nginx, Java et Oracle",
+        "IIS, .NET et SQL Server uniquement",
+        "Squid, Python et SQLite"
+      ],
+      "bonne_reponse": 0,
+      "explication": "Le guide installe apache2, php (avec les modules mysql, xml, curl, gd, ldap, mbstring, intl, apcu) et mariadb-server."
+    },
+    {
+      "enonce": "Quel jeu de caractères est utilisé pour créer la base de données GLPI dans le guide ?",
+      "choix": [
+        "latin1 avec latin1_swedish_ci",
+        "utf16 sans collation",
+        "ascii uniquement",
+        "utf8mb4 avec la collation utf8mb4_unicode_ci"
+      ],
+      "bonne_reponse": 3,
+      "explication": "CREATE DATABASE glpi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; permet de stocker correctement les accents et les caractères spéciaux."
+    },
+    {
+      "enonce": "Pourquoi crée-t-on un utilisateur MariaDB dédié « glpi » avec GRANT ALL ON glpi.* ?",
+      "choix": [
+        "Pour limiter ses droits à la seule base GLPI (moindre privilège)",
+        "Pour sauvegarder automatiquement la base",
+        "Pour qu'il administre tout le serveur MariaDB",
+        "Pour remplacer l'utilisateur root du système"
+      ],
+      "bonne_reponse": 0,
+      "explication": "L'utilisateur dédié n'a des droits que sur la base glpi. Cela limite les dégâts en cas de compromission."
+    },
+    {
+      "enonce": "Quelle commande donne la propriété du dossier GLPI à l'utilisateur du serveur web Apache sous Debian ?",
+      "choix": [
+        "chown -R mysql:mysql /var/www/html/glpi",
+        "chmod 000 /var/www/html/glpi",
+        "chown -R www-data:www-data /var/www/html/glpi",
+        "chown -R root:root /var/www/html/glpi"
+      ],
+      "bonne_reponse": 2,
+      "explication": "Sous Debian, Apache s'exécute avec l'utilisateur www-data. Il doit pouvoir lire et écrire dans les fichiers de GLPI."
+    },
+    {
+      "enonce": "Comment nomme-t-on le programme installé sur les postes pour remonter leur inventaire vers GLPI ?",
+      "choix": [
+        "Un agent (GLPI Agent ou FusionInventory Agent)",
+        "Un serveur proxy Squid",
+        "Un hyperviseur",
+        "Un relais DHCP"
+      ],
+      "bonne_reponse": 0,
+      "explication": "L'agent collecte le matériel et les logiciels du poste, puis les envoie au serveur GLPI."
+    },
+    {
+      "enonce": "Où apparaissent les machines inventoriées dans l'interface GLPI ?",
+      "choix": [
+        "Dans Setup > Plugins",
+        "Dans Assets > Computers",
+        "Dans Administration > Backup",
+        "Dans Tools > Reminders"
+      ],
+      "bonne_reponse": 1,
+      "explication": "Après le premier scan de l'agent (ou un scan forcé), les ordinateurs apparaissent dans la liste des actifs."
+    },
+    {
+      "enonce": "Comment peut-on déployer l'agent GLPI sur de nombreux postes d'un réseau étendu ?",
+      "choix": [
+        "En installant manuellement GLPI sur chaque poste",
+        "Le déploiement est impossible",
+        "En modifiant le fichier hosts de chaque poste",
+        "Avec une GPO ou avec Ansible"
+      ],
+      "bonne_reponse": 3,
+      "explication": "Le guide propose de déployer les agents par GPO (Windows) ou Ansible, et de configurer des règles d'acceptation automatique dans GLPI."
+    },
+    {
+      "enonce": "Quelle option de création d'un conteneur est recommandée pour renforcer la sécurité ?",
+      "choix": [
+        "Privileged avec accès root à l'hôte",
+        "Ouvrir tous les ports du pare-feu",
+        "Unprivileged (conteneur non privilégié)",
+        "Désactiver AppArmor"
+      ],
+      "bonne_reponse": 2,
+      "explication": "Un conteneur non privilégié limite ce qu'un attaquant peut faire s'il compromet le conteneur. Le guide ajoute AppArmor, le pare-feu Proxmox, fail2ban et HTTPS."
+    },
+    {
+      "enonce": "Que signifie la sécurisation de GLPI en HTTPS (par exemple avec Let's Encrypt) ?",
+      "choix": [
+        "Les agents n'ont plus besoin d'authentification",
+        "Les échanges avec le navigateur sont chiffrés par un certificat TLS",
+        "La base de données est sauvegardée automatiquement",
+        "Le port 80 est utilisé pour tout"
+      ],
+      "bonne_reponse": 1,
+      "explication": "HTTPS chiffre les identifiants et les données échangés avec GLPI. Let's Encrypt fournit des certificats gratuits."
+    },
+    {
+      "enonce": "À quoi sert principalement GLPI ?",
+      "choix": [
+        "À fournir un annuaire d'authentification Kerberos",
+        "À superviser le CPU en temps réel avec des graphiques RRD",
+        "À gérer le parc informatique et le support (inventaire, tickets, helpdesk)",
+        "À cloner des disques durs"
+      ],
+      "bonne_reponse": 2,
+      "explication": "GLPI est un outil de gestion de parc et de gestion des services informatiques (ITSM). La supervision temps réel relève plutôt de Zabbix ou Observium. Question de culture générale à vérifier avec ton cours."
+    }
+  ]
+}
